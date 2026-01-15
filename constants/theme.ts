@@ -1,53 +1,54 @@
-/**
- * Below are the colors that are used in the app. The colors are defined in the light and dark mode.
- * There are many other ways to style your app. For example, [Nativewind](https://www.nativewind.dev/), [Tamagui](https://tamagui.dev/), [unistyles](https://reactnativeunistyles.vercel.app), etc.
- */
-
-import { Platform } from 'react-native';
-
-const tintColorLight = '#0a7ea4';
-const tintColorDark = '#fff';
+// constants/theme.ts
+import { Platform } from "react-native";
 
 export const Colors = {
-  light: {
-    text: '#11181C',
-    background: '#fff',
-    tint: tintColorLight,
-    icon: '#687076',
-    tabIconDefault: '#687076',
-    tabIconSelected: tintColorLight,
-  },
   dark: {
-    text: '#ECEDEE',
-    background: '#151718',
-    tint: tintColorDark,
-    icon: '#9BA1A6',
-    tabIconDefault: '#9BA1A6',
-    tabIconSelected: tintColorDark,
+    background: "#0B1F24",
+    surface: "#132E34",
+
+    primary: "#2E7F7F",   // Transformative Teal
+    secondary: "#4A7B71", // Smoky Jade
+    accent: "#7BBFC9",    // Icy Aqua
+
+    text: "#E6F2F2",
+    subtext: "#A9C7C7",      // ✅ ADD THIS
+
+    textMuted: "#A7C6C6",
+
+    border: "#244A52",
+    error: "#E57373",
+
+    tabIconDefault: "#7FAFB0",
+    tabIconSelected: "#7BBFC9",
+  },
+
+  light: {
+    // (we keep light minimal for now, app is dark-first)
+    background: "#EAF4F4",
+    surface: "#FFFFFF",
+
+    primary: "#2E7F7F",
+    secondary: "#4A7B71",
+    accent: "#2E7F7F",
+
+    text: "#102A2E",
+    subtext: "#64748b",
+
+    textMuted: "#4A6B6E",
+
+    border: "#C7DDDD",
+    error: "#C62828",
+
+    tabIconDefault: "#4A7B71",
+    tabIconSelected: "#2E7F7F",
   },
 };
 
 export const Fonts = Platform.select({
   ios: {
-    /** iOS `UIFontDescriptorSystemDesignDefault` */
-    sans: 'system-ui',
-    /** iOS `UIFontDescriptorSystemDesignSerif` */
-    serif: 'ui-serif',
-    /** iOS `UIFontDescriptorSystemDesignRounded` */
-    rounded: 'ui-rounded',
-    /** iOS `UIFontDescriptorSystemDesignMonospaced` */
-    mono: 'ui-monospace',
+    regular: "System",
   },
   default: {
-    sans: 'normal',
-    serif: 'serif',
-    rounded: 'normal',
-    mono: 'monospace',
-  },
-  web: {
-    sans: "system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif",
-    serif: "Georgia, 'Times New Roman', serif",
-    rounded: "'SF Pro Rounded', 'Hiragino Maru Gothic ProN', Meiryo, 'MS PGothic', sans-serif",
-    mono: "SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace",
+    regular: "System",
   },
 });
