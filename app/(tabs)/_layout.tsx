@@ -1,33 +1,65 @@
-import { Tabs } from 'expo-router';
-import React from 'react';
+import { Tabs } from "expo-router";
+import { Text, TouchableOpacity } from "react-native";
+import * as Haptics from "expo-haptics";
+import { useChatStore } from "@/src/stores/chatStore";
 
-import { HapticTab } from '@/components/haptic-tab';
-import { IconSymbol } from '@/components/ui/icon-symbol';
-import { Colors } from '@/constants/theme';
-import { useColorScheme } from '@/hooks/use-color-scheme';
-
-export default function TabLayout() {
-  const colorScheme = useColorScheme();
+export default function TabsLayout() {
+  const mode = useChatStore((s: any) => s.mode);
+  const toggleMode = useChatStore((s: any) => s.toggleMode);
 
   return (
-    <Tabs
-      screenOptions={{
-        tabBarActiveTintColor: Colors[colorScheme ?? 'light'].tint,
-        headerShown: false,
-        tabBarButton: HapticTab,
-      }}>
+    <Tabs screenOptions={{ headerShown: false }}>
+      {/* 💬 CHATS */}
       <Tabs.Screen
         name="index"
         options={{
-          title: 'Home',
-          tabBarIcon: ({ color }) => <IconSymbol size={28} name="house.fill" color={color} />,
+          title: "Chats",
+          tabBarIcon: ({ focused }) => (
+            <Text style={{ fontSize: 22, opacity: focused ? 1 : 0.4 }}>💬</Text>
+          ),
         }}
       />
+
+      {/* 📞 CALLS */}
       <Tabs.Screen
-        name="explore"
+        name="calls"
         options={{
-          title: 'Explore',
-          tabBarIcon: ({ color }) => <IconSymbol size={28} name="paperplane.fill" color={color} />,
+          title: "Calls",
+          tabBarIcon: ({ focused }) => (
+            <Text style={{ fontSize: 22, opacity: focused ? 1 : 0.4 }}>📞</Text>
+          ),
+        }}
+      />
+
+      {/* 🔁 MODE SWITCH (Family ↔ Work) */}
+      <Tabs.Screen
+        name="mode-switch"
+        options={{
+          tabBarButton: () => (
+            <TouchableOpacity
+              onPress={() => {
+                Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium);
+                toggleMode();
+              }}
+              style={{ alignItems: "center", paddingTop: 6 }}
+            >
+              <Text style={{ fontSize: 22 }}>🔁</Text>
+              <Text style={{ fontSize: 11, color: "#25D366" }}>
+                {mode === "FAMILY" ? "Family" : "Work"}
+              </Text>
+            </TouchableOpacity>
+          ),
+        }}
+      />
+
+      {/* ⚙️ SETTINGS */}
+      <Tabs.Screen
+        name="settings"
+        options={{
+          title: "Settings",
+          tabBarIcon: ({ focused }) => (
+            <Text style={{ fontSize: 22, opacity: focused ? 1 : 0.4 }}>⚙️</Text>
+          ),
         }}
       />
     </Tabs>

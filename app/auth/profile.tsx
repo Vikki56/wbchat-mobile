@@ -33,7 +33,7 @@ export default function ProfileScreen() {
     }
   
     if (role === "employee") {
-      router.push("/auth/mode/worker");
+      router.push("/auth/mode/employee");
     } else {
       // normal WhatsApp-like flow
       router.replace("/explore");

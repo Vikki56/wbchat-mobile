@@ -1,6 +1,6 @@
+import React, { useState } from "react";
 import { View, Text, TouchableOpacity, StyleSheet, Platform } from "react-native";
 import DateTimePicker from "@react-native-community/datetimepicker";
-import { useState } from "react";
 import { Colors } from "@/constants/theme";
 
 type Props = {
@@ -11,13 +11,13 @@ type Props = {
   onChangeEnd: (d: Date) => void;
 };
 
-export default function TimeRangePicker({
+function TimeRangePicker({
   label,
   start,
   end,
   onChangeStart,
   onChangeEnd,
-}: Props) {
+}: Props)  {
   const [showStart, setShowStart] = useState(false);
   const [showEnd, setShowEnd] = useState(false);
 
@@ -26,17 +26,29 @@ export default function TimeRangePicker({
       <Text style={styles.label}>{label}</Text>
 
       <View style={styles.row}>
-        <TouchableOpacity onPress={() => setShowStart(true)} style={styles.timeBox}>
+        <TouchableOpacity
+          onPress={() => setShowStart(true)}
+          style={styles.timeBox}
+        >
           <Text style={styles.timeText}>
-            {start.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}
+            {start.toLocaleTimeString([], {
+              hour: "2-digit",
+              minute: "2-digit",
+            })}
           </Text>
         </TouchableOpacity>
 
         <Text style={styles.arrow}>→</Text>
 
-        <TouchableOpacity onPress={() => setShowEnd(true)} style={styles.timeBox}>
+        <TouchableOpacity
+          onPress={() => setShowEnd(true)}
+          style={styles.timeBox}
+        >
           <Text style={styles.timeText}>
-            {end.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}
+            {end.toLocaleTimeString([], {
+              hour: "2-digit",
+              minute: "2-digit",
+            })}
           </Text>
         </TouchableOpacity>
       </View>
@@ -68,7 +80,9 @@ export default function TimeRangePicker({
       )}
     </View>
   );
-}
+};
+
+export default TimeRangePicker;
 
 const styles = StyleSheet.create({
   container: {

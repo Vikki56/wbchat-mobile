@@ -9,7 +9,7 @@ export const Colors = {
     primary: "#2E7F7F",   // Transformative Teal
     secondary: "#4A7B71", // Smoky Jade
     accent: "#7BBFC9",    // Icy Aqua
-
+    tint: "#7BBFC9",
     text: "#E6F2F2",
     subtext: "#A9C7C7",      // ✅ ADD THIS
 
@@ -30,7 +30,7 @@ export const Colors = {
     primary: "#2E7F7F",
     secondary: "#4A7B71",
     accent: "#2E7F7F",
-
+    tint: "#2E7F7F",
     text: "#102A2E",
     subtext: "#64748b",
 
@@ -44,11 +44,8 @@ export const Colors = {
   },
 };
 
-export const Fonts = Platform.select({
-  ios: {
-    regular: "System",
-  },
-  default: {
-    regular: "System",
-  },
-});
+export const Fonts = {
+  regular: "System",
+  rounded: "System", // required by Explore screen
+  mono: "System",    // required by Explore screen
+};

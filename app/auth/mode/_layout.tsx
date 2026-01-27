@@ -1,10 +1,18 @@
-import { Stack } from "expo-router";
+import { Slot } from "expo-router";
+import { View, StyleSheet } from "react-native";
+import { Colors } from "@/constants/theme";
 
 export default function ModeLayout() {
   return (
-    <Stack screenOptions={{ headerShown: false }}>
-      <Stack.Screen name="employee" />
-      <Stack.Screen name="summary" />
-    </Stack>
+    <View style={styles.container}>
+      <Slot />
+    </View>
   );
 }
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    backgroundColor: Colors.dark.background,
+  },
+});
